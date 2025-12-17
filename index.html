@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Convite Especial 💖</title>
+
+  <style>
+    body {
+      height: 100vh;
+      margin: 0;
+      background: linear-gradient(135deg, #ffb3b3, #ffd6cc);
+      font-family: Arial, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .container {
+      background: white;
+      padding: 35px 45px 50px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.25);
+      position: relative;
+      max-width: 90%;
+      z-index: 1;
+    }
+
+    h1 {
+      color: #ff4d6d;
+      font-size: 22px;
+      margin-bottom: 30px;
+    }
+
+    .botoes {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    button {
+      padding: 14px 26px;
+      font-size: 18px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    #sim {
+      background-color: #38b000;
+      color: white;
+    }
+
+    #nao {
+      background-color: #ff4d6d;
+      color: white;
+      position: relative; /* começa NORMAL */
+    }
+
+    /* ===== MODAL ===== */
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+    }
+
+    .modal {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      max-width: 90%;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      animation: pop 0.3s ease;
+    }
+
+    .modal h2 {
+      color: #ff4d6d;
+    }
+
+    .modal img {
+      max-width: 100%;
+      border-radius: 15px;
+      margin-top: 10px;
+    }
+
+    .fechar {
+      margin-top: 20px;
+      background: #ff4d6d;
+      color: white;
+    }
+
+    @keyframes pop {
+      from {
+        transform: scale(0.8);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    /* ===== CORAÇÕES ===== */
+
+    .coracao {
+      position: fixed;
+      bottom: -30px;
+      font-size: 24px;
+      animation: subir 4s linear forwards;
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    @keyframes subir {
+      from {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-110vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>Quer ir comigo para Campos do Jordão e depois Holambra? 💕</h1>
+
+    <div class="botoes">
+      <button id="sim">SIM 😍</button>
+      <button id="nao">NÃO 🙄</button>
+    </div>
+  </div>
+
+  <!-- MODAL -->
+  <div class="overlay" id="overlay">
+    <div class="modal">
+      <h2>Sabiaaa 😏💖</h2>
+      <p>Ta marcado !!!!.</p>
+
+      <img src="https://i.makeagif.com/media/2-25-2024/ocb1Oc.gif" alt="Foca tocando sax">
+
+      <button class="fechar" onclick="fecharModal()">Perfeito 😍</button>
+    </div>
+  </div>
+
+  <!-- ÁUDIO -->
+  <audio id="musica" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3">
+  </audio>
+
+  <script>
+    const nao = document.getElementById("nao");
+    const overlay = document.getElementById("overlay");
+    const musica = document.getElementById("musica");
+
+    let fugindo = false;
+
+    function fugir() {
+      if (!fugindo) {
+        nao.style.position = "fixed"; // vira fugitivo 😈
+        fugindo = true;
+      }
+
+      const largura = window.innerWidth - nao.offsetWidth;
+      const altura = window.innerHeight - nao.offsetHeight;
+
+      nao.style.left = Math.random() * largura + "px";
+      nao.style.top = Math.random() * altura + "px";
+    }
+
+    nao.addEventListener("mouseover", fugir);
+    nao.addEventListener("touchstart", (e) => {
+      e.preventDefault();
+      fugir();
+    });
+
+    document.getElementById("sim").addEventListener("click", () => {
+      overlay.style.display = "flex";
+      musica.play();
+      iniciarCoracoes();
+    });
+
+    function fecharModal() {
+      overlay.style.display = "none";
+      musica.pause();
+    }
+
+    function iniciarCoracoes() {
+      setInterval(() => {
+        const c = document.createElement("div");
+        c.className = "coracao";
+        c.innerText = "💖";
+        c.style.left = Math.random() * 100 + "vw";
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 4000);
+      }, 300);
+    }
+  </script>
+
+</body>
+</html>
